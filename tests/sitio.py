@@ -22,9 +22,12 @@ class Catalog(HTMLParser):
 
 
 allowed = {BASE + name + '/' for name in PROJECTS}
-allowed.add('https://github.com/gsagarraga')
+allowed.update(['https://github.com/gsagarraga','https://instagram.com/gsagarraga','https://linkedin.com/in/gsagarraga'])
+publications = ['https://revistapresente.com/contemplaciones/elogio-a-la-moderacion-en-un-mundo-polarizado/', 'https://revistas.unc.edu.ar/index.php/disputas/article/view/45471', 'https://grupomontevideo.org/publicaciones/wp-content/uploads/2021/05/Libro-AUGM-2021-vexcom-09-05-21.pdf#page=2322']
+allowed.update(publications)
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
 Catalog().feed(html)
+assert all(html.count('href="'+url+'"') == 1 for url in publications)
 assert links == [BASE + name + '/' for name in PROJECTS]
 assert topics == {'Territorio', 'Elecciones', 'Gestión'}
 assert f'>{len(links):02}</output>' in html

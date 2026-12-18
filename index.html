@@ -55,10 +55,49 @@ footer .wrap{gap:10px}}
 .row:hover .arrow{transform:translate(2px,-2px)}.row:focus-visible h3{text-decoration:underline}
 @media(max-width:480px){.filters{display:grid;width:100%;grid-template-columns:auto auto auto auto;gap:0;justify-content:space-between}.filters button{font-size:clamp(.8rem,3.6vw,.95rem)}.hero{gap:4px}.map svg{height:205px}.location{letter-spacing:.035em}.wrap{width:90%}}
 @media(max-width:340px){.filters{grid-template-columns:1fr 1fr;column-gap:16px}}
+nav{gap:clamp(12px,2.1vw,28px)}
+.bio{max-width:46ch;font-size:clamp(1rem,1.35vw,1.2rem);margin-top:20px}
+.bio.detail{margin-top:9px}
+.signal{opacity:0;transform-box:fill-box;transform-origin:center}
+.map:is(:hover,:focus-visible) .signal{opacity:.8;transform:scale(2);stroke-width:.9}
+@media(prefers-reduced-motion:no-preference){.signal{transition:opacity .2s,transform .35s}.map #face{transition:filter .25s}}
+footer .wrap{padding:27px 0;gap:12px 26px}
+.author{line-height:1.35}
+.intro,.city{display:block;font-size:13px;color:#c0ccde}
+.intro{font-size:12px;margin-bottom:4px}
+.by{display:flex;gap:7px;align-items:center;font-size:16px;font-weight:650;letter-spacing:-.35px}
+.monogram{font-weight:850;font-size:18px;line-height:20px;letter-spacing:-.055em}
+.monogram span{color:#88cdff}
+.social,.social a,.up{display:flex;gap:20px;align-items:center;font-size:14px;font-weight:500}
+.social a,.up{gap:7px;min-height:44px}
+.social svg,.up{color:#9eddff}
+.up span{font-size:19px}
+@media(max-width:940px){
+footer .wrap{flex-direction:column;text-align:center;gap:6px;padding:22px 0 12px}
+.by,.social,.up{justify-content:center}.social{flex-wrap:wrap;gap:0 clamp(10px,3.75vw,20px)}
+.social a{font-size:clamp(12px,3.3vw,14px)}.up{width:100%;border-top:1px solid #364258}
+.monogram{font-size:16px}}
+@media(max-width:480px){nav{font-size:clamp(.77rem,3.5vw,.9rem);gap:3.6vw}.bio{margin-top:16px}.bio.detail{margin-top:8px}.social svg{display:none}}
+#publicaciones{margin-top:22px}
+.pub-total{font-weight:500;font-size:1rem;vertical-align:top;color:#215fb0;letter-spacing:0}
+.pub{display:grid;grid-template-columns:5% 1fr 15% 4%;align-items:center;gap:14px;padding:25px 0;border-bottom:1px solid #c1ccdb}
+.pub time{font-weight:500;font-size:.93rem;color:#305983;font-variant-numeric:tabular-nums}
+.pub p{margin-top:6px;color:#435269}
+.pub:is(:hover,:focus-visible) :is(h3,.arrow){color:#185dc0}
+.pub:hover .arrow{transform:translate(2px,-2px)}
+.pub:focus-visible h3{text-decoration:underline}
+@media(max-width:790px){
+.pub{grid-template-columns:auto 1fr auto;gap:7px 12px;padding:22px 0}
+.pub time{font-size:.82rem}.pub .tag{grid-area:1/2;border-left:1px solid #a9b8ca;padding-left:12px}
+.pub .arrow{grid-area:1/3;line-height:1}.pub div{grid-area:2/1/3/4}
+.pub p{font-size:.94rem}
+}
+@media(max-width:390px){nav{gap:2.6vw;font-size:clamp(.72rem,3.4vw,.83rem)}nav .logo{font-size:1.34rem}}
 </style>
 <header id="inicio"><div class="wrap">
-<nav><a class="logo" href="#inicio" aria-label="Gonzalo Sagarraga, inicio">GS<span>.</span></a><a href="#proyectos">Proyectos</a><a href="https://github.com/gsagarraga">GitHub <svg width="0.8em" height="0.8em" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 14L14 2M3 2h11v11"/></svg></a></nav>
-<div class="hero"><div><p class="location">San Francisco · Córdoba · Argentina</p><h1>Gonzalo<br><span>Sagarraga</span></h1><p class="bio">Trabajo en comunicación y análisis de datos. Desarrollo mapas y simuladores para entender cómo votamos, comparar territorios y explorar políticas municipales.</p><a class="jump" href="#proyectos">Explorá los proyectos <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 1v13m-6-6 6 6 6-6"/></svg></a></div>
+<nav><a class="logo" href="#inicio" aria-label="Gonzalo Sagarraga, inicio">GS<span>.</span></a><a href="#proyectos">Proyectos</a><a href="#publicaciones">Publicaciones</a><a href="#contacto">Contacto</a><a href="https://github.com/gsagarraga">GitHub <svg width="0.8em" height="0.8em" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 14L14 2M3 2h11v11"/></svg></a></nav>
+<div class="hero"><div><p class="location">San Francisco · Córdoba · Argentina</p><h1>Gonzalo<br><span>Sagarraga</span></h1><p class="bio">Soy licenciado en Ciencia Política por la UNC. Dirijo 2612/c y trabajo como comunicador audiovisual en la Secretaría de Extensión Universitaria.</p>
+<p class="bio detail">Para mi trabajo final comparé 24 elecciones provinciales. De esa investigación surgió el mapa interactivo sobre las formas de votar en Argentina.</p><a class="jump" href="#proyectos">Explorá mis proyectos <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 1v13m-6-6 6 6 6-6"/></svg></a></div>
 <a class="map" href="https://gsagarraga.github.io/mapa.cordoba/" aria-label="Abrir el mapa de Córdoba">
 <svg viewBox="0 0 380 270" aria-hidden="true">
 <defs><g id="prov" stroke="#0c1a31" stroke-width=".65" stroke-linejoin="round"><path fill="#539be0" d="
@@ -1265,14 +1304,32 @@ footer .wrap{gap:10px}}
 		l0.217,0.106l0.22,0.103l0.225,0.091l0.238,0.047l0.244,0.026l0.246,0.01l0.245-0.003l0.242-0.031l0.242-0.043l0.241-0.041
 		L128.072,194.838"/></g></defs>
 <g transform="translate(18 10)"><use href="#prov" y="11" opacity=".27"/><use href="#prov" y="6" opacity=".46"/><use href="#prov" id="face"/></g>
-<path d="M225.38 88.91H243L258 71H372" fill="none" stroke="#a5eeff"/><circle cx="225.38" cy="88.91" r="4" fill="#ffffff" stroke="#10223b" stroke-width="1.6"/>
+<path d="M225.38 88.91H243L258 71H372" fill="none" stroke="#a5eeff"/><circle class="signal" cx="225.38" cy="88.91" r="4" fill="none" stroke="#b5f5fa" stroke-width="1.6"/><circle cx="225.38" cy="88.91" r="4" fill="#ffffff" stroke="#10223b" stroke-width="1.6"/>
 <text x="254" y="64" fill="white" font-size="14" font-weight="500">San Francisco</text>
 <text x="260" y="233" fill="#a1d6ff" font-size="13">Ver mapa</text><path d="M326 233l9-9m-8 0h8v8" fill="none" stroke="#a1d6ff" stroke-width="1.5"/></svg></a></div>
 </div></header>
 <main class="wrap" id="proyectos" tabindex="-1"><div class="bar"><h2>Proyectos <output aria-live="polite" aria-label="Cantidad de proyectos">07</output></h2>
 <div class="filters" role="group" aria-label="Filtrar por tema" hidden><button aria-pressed="true">Todos</button><button aria-pressed="false">Elecciones</button><button aria-pressed="false">Territorio</button><button aria-pressed="false">Gestión</button></div></div>
-<a class="row" data-topic="Elecciones" href="https://gsagarraga.github.io/como.votamos/"><span aria-hidden="true" class="num">01</span><div><h3>¿Cómo votamos en Argentina?</h3><p>Probá cómo se vota con los distintos sistemas de boleta del país.</p></div><span class="tag">Elecciones</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Territorio" href="https://gsagarraga.github.io/mapa.cordoba/"><span aria-hidden="true" class="num">02</span><div><h3>Mapa de Córdoba</h3><p>Compará educación, salud, economía y población en los 26 departamentos.</p></div><span class="tag">Territorio</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Gestión" href="https://gsagarraga.github.io/atlas.politicas.municipales/"><span aria-hidden="true" class="num">03</span><div><h3>Atlas de Políticas Municipales</h3><p>Explorá 300 políticas locales de distintas ciudades del mundo y la evidencia sobre sus resultados.</p></div><span class="tag">Gestión</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Elecciones" href="https://gsagarraga.github.io/boletas.argentina/"><span aria-hidden="true" class="num">04</span><div><h3>Boletas Argentina</h3><p>Cruzá 17 variables electorales, institucionales y sociales de las 24 jurisdicciones.</p></div><span class="tag">Elecciones</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Territorio" href="https://gsagarraga.github.io/mapa-sanfrancisco/"><span aria-hidden="true" class="num">05</span><div><h3>San Francisco, Córdoba · Radios censales</h3><p>Explorá la ciudad a través de los datos del Censo 2022.</p></div><span class="tag">Territorio</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Elecciones" href="https://gsagarraga.github.io/eltipodeboleta.importa/"><span aria-hidden="true" class="num">06</span><div><h3>¿El tipo de boleta importa?</h3><p>Consultá el análisis de 24 elecciones provinciales en Córdoba, Entre Ríos, Neuquén y Santa Fe entre 2003 y 2023.</p></div><span class="tag">Elecciones</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Gestión" href="https://gsagarraga.github.io/2612c/"><span aria-hidden="true" class="num">07</span><div><h3>2612/c</h3><p>Conocé los servicios de relevamiento, tableros y comunicación para municipios e instituciones.</p></div><span class="tag">Gestión</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a>
-</main><footer><div class="wrap"><a href="#inicio">Volver arriba</a><a href="https://github.com/gsagarraga">Perfil de GitHub</a></div></footer>
+<a class="row" data-topic="Elecciones" href="https://gsagarraga.github.io/como.votamos/"><span aria-hidden="true" class="num">01</span><div><h3>¿Cómo votamos en Argentina?</h3><p>Probá cómo se vota con los distintos sistemas de boleta del país.</p></div><span class="tag">Elecciones</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Territorio" href="https://gsagarraga.github.io/mapa.cordoba/"><span aria-hidden="true" class="num">02</span><div><h3>Mapa de Córdoba</h3><p>Compará educación, salud, economía y población en los 26 departamentos.</p></div><span class="tag">Territorio</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Gestión" href="https://gsagarraga.github.io/atlas.politicas.municipales/"><span aria-hidden="true" class="num">03</span><div><h3>Atlas de Políticas Municipales</h3><p>Explorá 300 políticas locales de distintas ciudades del mundo y la evidencia sobre sus resultados.</p></div><span class="tag">Gestión</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Elecciones" href="https://gsagarraga.github.io/boletas.argentina/"><span aria-hidden="true" class="num">04</span><div><h3>Boletas Argentina</h3><p>Cruzá 17 variables electorales, institucionales y sociales de las 24 jurisdicciones.</p></div><span class="tag">Elecciones</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Territorio" href="https://gsagarraga.github.io/mapa-sanfrancisco/"><span aria-hidden="true" class="num">05</span><div><h3>San Francisco, Córdoba · Radios censales</h3><p>Explorá la ciudad a través de los datos del Censo 2022.</p></div><span class="tag">Territorio</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Elecciones" href="https://gsagarraga.github.io/eltipodeboleta.importa/"><span aria-hidden="true" class="num">06</span><div><h3>¿El tipo de boleta importa?</h3><p>Explorá mi trabajo final de grado sobre 24 elecciones en Córdoba, Entre Ríos, Neuquén y Santa Fe entre 2003 y 2023.</p></div><span class="tag">Elecciones</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a><a class="row" data-topic="Gestión" href="https://gsagarraga.github.io/2612c/"><span aria-hidden="true" class="num">07</span><div><h3>2612/c</h3><p>Desde 2013 dirijo este proyecto de investigación de opinión pública, análisis de datos y comunicación.</p></div><span class="tag">Gestión</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a>
+<section id="publicaciones" tabindex="-1" aria-labelledby="pub-title">
+<div class="bar"><h2 id="pub-title">Publicaciones <span class="pub-total">03</span></h2></div>
+<a class="pub" href="https://revistapresente.com/contemplaciones/elogio-a-la-moderacion-en-un-mundo-polarizado/" target="_blank" rel="noopener noreferrer"><time datetime="2025">2025</time><div><h3>Elogio a la moderación en un mundo polarizado</h3><p>Revista Presente · México</p></div><span class="tag">Ensayo</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a>
+<a class="pub" href="https://revistas.unc.edu.ar/index.php/disputas/article/view/45471" target="_blank" rel="noopener noreferrer"><time datetime="2024">2024</time><div><h3>Muera la tristeza</h3><p>Revista Disputas · Universidad Nacional de Córdoba · Vol. 4, núm. 1</p></div><span class="tag">Ensayo</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a>
+<a class="pub" href="https://grupomontevideo.org/publicaciones/wp-content/uploads/2021/05/Libro-AUGM-2021-vexcom-09-05-21.pdf#page=2322" target="_blank" rel="noopener noreferrer"><time datetime="2021">2021</time><div><h3>Redes y plataformas virtuales: desafíos y complementos</h3><p>IV Congreso de Extensión Universitaria de AUGM · En coautoría · PDF, págs. 2322–2337</p></div><span class="tag">Artículo</span><span aria-hidden="true" class="arrow"><svg width="21" height="21" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 14L14 2M3 2h11v11"/></svg></span></a>
+</section>
+</main><footer id="contacto" tabindex="-1"><div class="wrap">
+<div class="author">
+<span class="intro">Este proyecto fue desarrollado por</span>
+<div class="by"><span class="monogram" aria-hidden="true">GS<span>.</span></span>Gonzalo Sagarraga</div>
+<span class="city">San Francisco, Córdoba, Argentina</span>
+</div>
+<div class="social">
+<a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="mailto:gsagarraga@gmail.com"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.4" fill="none"><rect x="1" y="4" width="18" height="12"/><path d="M1 4l9 7 9-7"/></svg>Contacto</a>
+<a href="https://github.com/gsagarraga">GitHub</a>
+</div><a class="up" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+</div></footer>
 <script>
 const filters=document.querySelector('.filters'),rows=[...document.querySelectorAll('.row')];
 filters.hidden=false;
